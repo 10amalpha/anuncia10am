@@ -61,8 +61,8 @@ export const STATS = {
     // mejor corto por plataforma (views en esa plataforma)
     topClips: [
       { platform: "TikTok",    views: 106200, title: "El espejismo del salario mínimo",            url: "https://www.tiktok.com/@10ampro/video/7593741679954332939" },
-      { platform: "Instagram", views: 146759, title: "El rol de los empresarios colombianos",            url: "https://www.instagram.com/reel/DTQebHRjUso/" },
-      { platform: "X",         views: 18107,  title: "Repartir pobreza: el modelo económico de izquierda", url: "https://x.com/10ampro/status/2066677147335324110" },
+      { platform: "Instagram", views: 146760, title: "El rol de los empresarios colombianos",            url: "https://www.instagram.com/reel/DTQebHRjUso/" },
+      { platform: "X",         views: 18108,  title: "Repartir pobreza: el modelo económico de izquierda", url: "https://x.com/10ampro/status/2066677147335324110" },
       { platform: "YouTube",   views: 10421,  title: "El espejismo del salario mínimo",            url: "https://youtube.com/shorts/NrBQdZNldGE" },
     ],
   },
@@ -73,12 +73,12 @@ export const STATS = {
     clips: 376,
     avgPerClip: "9.2K",
     engagementRate: "4.0%",
-    totalLikes: "116.9K",
+    totalLikes: "115.3K",
     // orden = orden visual (descendente por views)
     platforms: [
       { platform: "Instagram", followers: 20925, views: "1.69M",  pct: 48.6, color: "#e1306c" },
       { platform: "TikTok",    followers: 50800, views: "821.1K", pct: 23.6, color: "#ff4466" },
-      { platform: "X",         followers: 7756,  views: "594.3K", pct: 17.1, color: "#1da1f2" },
+      { platform: "X",         followers: 7756,  views: "595.1K", pct: 17.1, color: "#1da1f2" },
       { platform: "YouTube",   followers: 26800, views: "370.5K", pct: 10.7, color: "#ff0000" },
     ],
   },
