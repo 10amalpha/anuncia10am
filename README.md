@@ -16,7 +16,7 @@
 Una tarea programada de Claude ("Media kit · update semanal") corre cada lunes y:
 
 1. Lee `https://growth.10am.pro/api/media-kit-stats` (repo `10am-growth`), que devuelve en una sola llamada:
-   - `snapshot` → última fila de Supabase `growth_snapshots` (Spotify, Apple, X, TikTok, Substack, LinkedIn — la llena Hernán mensualmente en growth.10am.pro → Admin)
+   - `snapshot` → última fila de Supabase `growth_snapshots` (Spotify, X, TikTok, Substack, LinkedIn — la llena Hernán mensualmente en growth.10am.pro → Admin). `apple_pods` se ignora: Apple ya está incluido en las stats de Spotify y no se suma aparte
    - `live.youtube` / `live.instagram` → APIs en vivo
    - `episodes.count` → episodios largos (uploads ≥ 20 min, excluye Shorts)
 2. Reescribe los valores de `stats.js` (nunca la forma del objeto).

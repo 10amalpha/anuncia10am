@@ -47,7 +47,8 @@ const I18N = {
       { v: "56%", l: "WATCH TIME SUSCRITOS", sub: "audiencia fiel, no de paso" },
     ],
     ageTitle: "EDAD", ageSrc: "YouTube · lifetime",
-    geoTitle: "PAÍS", geoSrc: "YouTube views · Substack subs", geoYt: "YT", geoSs: "Substack",
+    geoTitle: "PAÍS", geoSrc: `YouTube views · Audio (${STATS.audio.window.es}) · Substack subs`, geoYt: "YT", geoAu: "Audio", geoSs: "Substack",
+    appSplit: `${Math.round(STATS.audio.apps.apple)}% de reproducciones en Apple Podcasts`,
     behaviorTitle: "CÓMO CONSUMEN", behaviorSrc: "YouTube · lifetime",
     behavior: [
       { l: "Móvil", v: 56.4 }, { l: "TV", v: 20.7 }, { l: "Computador", v: 19.4 }, { l: "Tablet", v: 3.6 },
@@ -132,7 +133,8 @@ const I18N = {
       { v: "56%", l: "SUBSCRIBER WATCH TIME", sub: "loyal, not drive-by" },
     ],
     ageTitle: "AGE", ageSrc: "YouTube · lifetime",
-    geoTitle: "COUNTRY", geoSrc: "YouTube views · Substack subs", geoYt: "YT", geoSs: "Substack",
+    geoTitle: "COUNTRY", geoSrc: `YouTube views · Audio (${STATS.audio.window.en}) · Substack subs`, geoYt: "YT", geoAu: "Audio", geoSs: "Substack",
+    appSplit: `${Math.round(STATS.audio.apps.apple)}% of plays on Apple Podcasts`,
     behaviorTitle: "HOW THEY WATCH", behaviorSrc: "YouTube · lifetime",
     behavior: [
       { l: "Mobile", v: 56.4 }, { l: "TV", v: 20.7 }, { l: "Computer", v: 19.4 }, { l: "Tablet", v: 3.6 },
@@ -388,8 +390,7 @@ export default function SponsorshipSection() {
 
   const podcastPlatforms = [
     { platform: "YouTube",        followers: fmtSubs(ytSubs || STATS.podcast.youtube), icon: "▶", color: "#ff0000" },
-    { platform: "Spotify",        followers: fmtSubs(STATS.podcast.spotify), icon: "♫", color: "#1db954" },
-    { platform: "Apple Podcasts", followers: fmtSubs(STATS.podcast.apple),   icon: "🎧", color: "#a855f7" },
+    { platform: "Spotify + Apple", followers: fmtSubs(STATS.podcast.spotify), icon: "♫", color: "#1db954", note: L.appSplit },
     { platform: "X",              followers: fmtSubs(STATS.podcast.x),       icon: "𝕏", color: "#e4e4e7" },
     { platform: "Substack",       followers: fmtSubs(STATS.podcast.substack), icon: "✉", color: "#ff6719" },
   ];
@@ -406,8 +407,8 @@ export default function SponsorshipSection() {
     { l: "45–54", v: 24.7 }, { l: "55–64", v: 14.4 }, { l: "65+", v: 10.8 },
   ];
   const geoData = [
-    { l: "Colombia", yt: 72.4, ss: 74 }, { l: "USA", yt: 9.1, ss: 7 },
-    { l: "España", yt: 2.9, ss: 3 }, { l: "México", yt: 1.0, ss: 3 }, { l: "Canadá", yt: 0.7, ss: 1 },
+    { l: "Colombia", yt: 72.4, au: STATS.audio.geo.colombia, ss: 74 }, { l: "USA", yt: 9.1, au: STATS.audio.geo.usa, ss: 7 },
+    { l: "España", yt: 2.9, au: STATS.audio.geo.spain, ss: 3 }, { l: "México", yt: 1.0, au: STATS.audio.geo.mexico, ss: 3 }, { l: "Canadá", yt: 0.7, au: STATS.audio.geo.canada, ss: 1 },
   ];
 
   return (
@@ -513,12 +514,13 @@ export default function SponsorshipSection() {
               </div>
             </div>
             {/* Platform grid */}
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(3,1fr)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(4,1fr)" }}>
               {podcastPlatforms.map((p, i) => (
-                <div key={p.platform} style={{ padding: "18px 16px", borderRight: (!isMobile && i < 2) ? `1px solid ${t.border}` : "none", borderBottom: isMobile && i < 2 ? `1px solid ${t.border}` : "none", textAlign: "center" }}>
+                <div key={p.platform} style={{ padding: "18px 16px", borderRight: (!isMobile && i < 3) ? `1px solid ${t.border}` : "none", borderBottom: isMobile && i < 3 ? `1px solid ${t.border}` : "none", textAlign: "center" }}>
                   <div style={{ fontSize: "20px", color: p.color, marginBottom: "8px", opacity: 0.8 }}>{p.icon}</div>
                   <div style={{ fontSize: "18px", fontWeight: "900", color: t.heading, marginBottom: "4px" }}>{p.followers}</div>
                   <div style={{ fontSize: "10px", color: t.subtle, letterSpacing: "2px" }}>{p.platform.toUpperCase()}</div>
+                  {p.note && <div style={{ fontSize: "9px", color: t.subtle, marginTop: "4px" }}>{p.note}</div>}
                 </div>
               ))}
             </div>
@@ -731,10 +733,11 @@ export default function SponsorshipSection() {
                   <div key={g.l} style={{ marginBottom: "9px" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", marginBottom: "3px" }}>
                       <span style={{ color: t.muted }}>{g.l}</span>
-                      <span style={{ fontWeight: "700", color: darkMode ? "#ccc" : "#333" }}>{g.yt}% <span style={{ fontSize: "9px", color: t.subtle, fontWeight: "400" }}>{L.geoYt}</span> · {g.ss}% <span style={{ fontSize: "9px", color: t.subtle, fontWeight: "400" }}>{L.geoSs}</span></span>
+                      <span style={{ fontWeight: "700", color: darkMode ? "#ccc" : "#333" }}>{g.yt}% <span style={{ fontSize: "9px", color: t.subtle, fontWeight: "400" }}>{L.geoYt}</span> · {g.au}% <span style={{ fontSize: "9px", color: t.subtle, fontWeight: "400" }}>{L.geoAu}</span> · {g.ss}% <span style={{ fontSize: "9px", color: t.subtle, fontWeight: "400" }}>{L.geoSs}</span></span>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       <div style={{ background: t.barBg, borderRadius: "2px", height: "5px", overflow: "hidden" }}><div style={{ width: `${g.yt}%`, height: "100%", background: "#ff0000", opacity: 0.8 }} /></div>
+                      <div style={{ background: t.barBg, borderRadius: "2px", height: "5px", overflow: "hidden" }}><div style={{ width: `${g.au}%`, height: "100%", background: "#1db954", opacity: 0.8 }} /></div>
                       <div style={{ background: t.barBg, borderRadius: "2px", height: "5px", overflow: "hidden" }}><div style={{ width: `${g.ss}%`, height: "100%", background: "#ff6719", opacity: 0.8 }} /></div>
                     </div>
                   </div>
