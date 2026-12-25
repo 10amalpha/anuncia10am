@@ -13,7 +13,7 @@ export const STATS = {
   // NO volver a agregar un campo "apple" ni sumarlo aparte (doble conteo; el 6,000 anterior era un estimado fijo).
   podcast: {
     youtube: 26800,
-    spotify: 38919,
+    spotify: 39327,
     x: 7857,
     substack: 6725,
   },
