@@ -9,12 +9,21 @@ export const STATS = {
   avgWatchTime: "23:23",            // YouTube Studio · avg view duration episodios
 
   // Seguidores por plataforma de podcast (enteros). YouTube se sobreescribe en vivo en el cliente.
+  // spotify = Spotify + Apple Podcasts: Apple ya viene incluido en las stats de Spotify for Creators.
+  // NO volver a agregar un campo "apple" ni sumarlo aparte (doble conteo; el 6,000 anterior era un estimado fijo).
   podcast: {
     youtube: 26800,
     spotify: 38919,
-    apple: 6000,
     x: 7857,
     substack: 6725,
+  },
+
+  // Audio en todas las apps — exports de Spotify for Creators (Apps y GeoLocationAllPlatforms). En %.
+  // Refrescar ambos con cada export nuevo.
+  audio: {
+    window: { es: "26 nov – 25 dic 2026", en: "Nov 26 – Dec 25, 2026" },
+    apps: { spotify: 80.7, apple: 12.9, other: 3.5, chrome: 2.8 },
+    geo: { colombia: 74.0, usa: 11.2, spain: 2.8, mexico: 1.2, canada: 1.5 },
   },
 
   // Entrega por episodio — YouTube Data API, episodios numerados/especiales (≥ 20 min, sin versiones 📱).
@@ -91,7 +100,7 @@ export const fmtFollowers = (n) => Number(n).toLocaleString("en-US") + "+";
 // Suma de audiencia de podcast; permite sobreescribir YouTube con el valor en vivo.
 export const totalAudience = (ytLive) => {
   const p = STATS.podcast;
-  return (ytLive || p.youtube) + p.spotify + p.apple + p.x + p.substack;
+  return (ytLive || p.youtube) + p.spotify + p.x + p.substack;
 };
 
 // "2026-10-19" → "19 oct 2026" / "Oct 19, 2026"
