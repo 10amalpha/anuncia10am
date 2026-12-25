@@ -44,7 +44,7 @@ const I18N = {
       "Gracias por aportar a una mejor dieta mental en un mundo hiperconectado para compartir mayormente basura. Como emprendedor, agradecido por el valor recibido y me alegro de contribuir a esta generación de valor que promueven.",
       "I support you because my \"younger self\" would have loved to be like you when I grew up... and also because your episodes are the best way to learn how to invest.",
     ],
-    cta: "QUIERO SER PATROCINADOR →", footer: "10AMPRO · Innovación, Tecnología y Negocios para LATAM · 2026 · www.10am.pro",
+    cta: "QUIERO SER PATROCINADOR", footer: "10AMPRO · Innovación, Tecnología y Negocios para LATAM · 2026 · www.10am.pro",
     demoTag: "👥 AUDIENCIA", demoSub: "quién te escucha · YouTube Studio + Substack",
     demoKpis: [
       { v: "78%", l: "MAYORES DE 35", sub: "poder adquisitivo real" },
@@ -132,7 +132,7 @@ const I18N = {
       "Thank you for contributing to a better mental diet in a hyperconnected world built mostly to share garbage. As an entrepreneur, I'm grateful for the value received and glad to contribute to the value you create.",
       "I support you because my \"younger self\" would have loved to be like you when I grew up... and also because your episodes are the best way to learn how to invest.",
     ],
-    cta: "I WANT TO SPONSOR →", footer: "10AMPRO · Innovation, Technology & Business for LATAM · 2026 · www.10am.pro",
+    cta: "I WANT TO SPONSOR", footer: "10AMPRO · Innovation, Technology & Business for LATAM · 2026 · www.10am.pro",
     demoTag: "👥 AUDIENCE", demoSub: "who listens · YouTube Studio + Substack",
     demoKpis: [
       { v: "78%", l: "AGED 35+", sub: "real purchasing power" },
@@ -969,10 +969,11 @@ export default function SponsorshipSection() {
 
         {/* ── CTA ── */}
         <div style={{ textAlign: "center" }}>
-          <a href="https://forms.gle/SuszJCtsQE7mF6mPA" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
-            <button style={{ background: t.ctaGrad, color: t.accent, border: `1px solid ${t.accent}44`, padding: "16px 52px", fontSize: "12px", fontWeight: "900", letterSpacing: "4px", borderRadius: "6px", cursor: "pointer", fontFamily: "'Courier New',monospace" }}>
-              {L.cta}
-            </button>
+          <div style={{ color: t.muted, fontSize: "11px", fontWeight: "700", letterSpacing: "3px", marginBottom: "12px" }}>
+            {L.cta}
+          </div>
+          <a href="mailto:info@10am.pro" style={{ display: "inline-block", boxSizing: "border-box", maxWidth: "100%", background: t.ctaGrad, color: t.accent, border: `1px solid ${t.accent}44`, padding: isMobile ? "16px 28px" : "16px 52px", fontSize: "16px", fontWeight: "900", letterSpacing: "2px", borderRadius: "6px", textDecoration: "none", fontFamily: "'Courier New',monospace" }}>
+            info@10am.pro
           </a>
           <div style={{ color: t.footerText, fontSize: "11px", marginTop: "16px", letterSpacing: "1px" }}>
             {L.footer}
