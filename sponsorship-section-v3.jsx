@@ -19,6 +19,7 @@ const I18N = {
     liveAnalytics: "ver analytics en vivo ↗", shortsReach: "REACH EN CORTOS", totalViews: `views totales · ${STATS.shorts.clips} clips`, dataUpdated: "Datos actualizados",
     avgClip: "AVG / CLIP", engRate: "ENG. RATE", totalLikes: "TOTAL LIKES",
     killer1: "Aquí no se venden vistas.", killer2: "Se vende ", killerAccent: "confianza",
+    killerWhy: (n) => `Construir esta confianza nos tomó ${n} episodios desde 2021. Tu marca entra desde el primero.`,
     limited: "⏳ DISPONIBILIDAD LIMITADA", only2: "Solo 2 espacios de patrocinio por episodio",
     slotsDesc: "Cada episodio tiene un máximo de 2 slots de IFrame. Una vez ocupada tu categoría, no hay segunda opción.",
     slotsPerEp: "SLOTS POR EPISODIO", slotsPerEpSub: "máximo por transmisión", eps2026: "EPISODIOS EN 2026", eps2026Sub: "programados este año",
@@ -28,7 +29,8 @@ const I18N = {
     tiers: [
       { badge: "PATROCINADOR DEL DÍA", tag: "Asociación directa con contenido de alta autoridad y transferencia de credibilidad nativa.",
         includes: ["Episodio completo (60–90 min) en formato video + audio", "Distribución en YouTube, Spotify, Apple Podcasts y todas las plataformas", "IFrame con logo del aliado durante todo el episodio"],
-        pricing: [{ label: "INVERSIÓN INDIVIDUAL", sub: "USD por Episodio" }, { label: "PLAN ANUAL (54 EPISODIOS)", sub: "50% DESCUENTO APLICADO" }] },
+        pricing: [{ label: "INVERSIÓN INDIVIDUAL", sub: "USD por Episodio" }, { label: "PLAN ANUAL (54 EPISODIOS)", sub: "50% DESCUENTO APLICADO" }],
+        note: "Un episodio te presenta. 54 te vuelven el nombre que recuerdan en tu categoría." },
       { badge: "IFRAME · PRESENCIA PERMANENTE", tag: "Máxima exposición sostenida. Tu marca visible durante el 100% de la transmisión.",
         includes: ["Logo y mensaje de marca visible durante todo el episodio completo", "Interactividad directa: Inclusión de códigos QR y enlaces de acción", "Exclusividad por categoría: Sin competencia en el mismo bloque visual"],
         pricing: [{ label: "MENSUAL BASE", sub: "USD / Mes" }, { label: "TRIMESTRAL (12 EPS)", sub: "10% DESCUENTO APLICADO" }, { label: "SEMESTRAL (24 EPS)", sub: "20% DESCUENTO APLICADO" }] },
@@ -105,6 +107,7 @@ const I18N = {
     liveAnalytics: "live analytics ↗", shortsReach: "SHORTS REACH", totalViews: `total views · ${STATS.shorts.clips} clips`, dataUpdated: "Data updated",
     avgClip: "AVG / CLIP", engRate: "ENG. RATE", totalLikes: "TOTAL LIKES",
     killer1: "We don't sell views.", killer2: "We sell ", killerAccent: "trust",
+    killerWhy: (n) => `Building this trust took us ${n} episodes since 2021. Your brand has it from its first one.`,
     limited: "⏳ LIMITED AVAILABILITY", only2: "Only 2 sponsorship slots per episode",
     slotsDesc: "Each episode has a maximum of 2 IFrame slots. Once your category is taken, there is no second option.",
     slotsPerEp: "SLOTS PER EPISODE", slotsPerEpSub: "maximum per broadcast", eps2026: "EPISODES IN 2026", eps2026Sub: "scheduled this year",
@@ -114,7 +117,8 @@ const I18N = {
     tiers: [
       { badge: "SPONSOR OF THE DAY", tag: "Direct association with high-authority content and native credibility transfer.",
         includes: ["Full episode (60–90 min) in video + audio format", "Distribution on YouTube, Spotify, Apple Podcasts and all platforms", "IFrame with partner logo throughout the entire episode"],
-        pricing: [{ label: "SINGLE EPISODE", sub: "USD per Episode" }, { label: "ANNUAL PLAN (54 EPISODES)", sub: "50% DISCOUNT APPLIED" }] },
+        pricing: [{ label: "SINGLE EPISODE", sub: "USD per Episode" }, { label: "ANNUAL PLAN (54 EPISODES)", sub: "50% DISCOUNT APPLIED" }],
+        note: "One episode introduces you. 54 make you the name they remember in your category." },
       { badge: "IFRAME · PERMANENT PRESENCE", tag: "Maximum sustained exposure. Your brand visible during 100% of the broadcast.",
         includes: ["Logo and brand message visible throughout the full episode", "Direct interactivity: QR codes and action links included", "Category exclusivity: no competitors in the same visual block"],
         pricing: [{ label: "MONTHLY BASE", sub: "USD / Month" }, { label: "QUARTERLY (12 EPS)", sub: "10% DISCOUNT APPLIED" }, { label: "SEMI-ANNUAL (24 EPS)", sub: "20% DISCOUNT APPLIED" }] },
@@ -380,7 +384,7 @@ export default function SponsorshipSection() {
     { prices: ["$1,000", "$2,700", "$4,800"], highlight: [false, false, true], accent: "#ff8800" },
   ];
   const tiers = L.tiers.map((tt, i) => ({
-    badge: tt.badge, tag: tt.tag, includes: tt.includes, accent: tierMeta[i].accent,
+    badge: tt.badge, tag: tt.tag, includes: tt.includes, note: tt.note, accent: tierMeta[i].accent,
     pricing: tt.pricing.map((pp, j) => ({ label: pp.label, sub: pp.sub, price: tierMeta[i].prices[j], highlight: tierMeta[i].highlight[j] })),
   }));
 
@@ -834,6 +838,9 @@ export default function SponsorshipSection() {
           <p style={{ fontSize: isMobile ? "18px" : "24px", fontWeight: "900", color: t.heading, margin: 0, fontFamily: "Georgia,serif", lineHeight: "1.5" }}>
             {L.killer1}<br />{L.killer2}<span style={{ color: t.accent }}>{L.killerAccent}</span>.
           </p>
+          <p style={{ fontSize: isMobile ? "14px" : "16px", color: t.quoteText, margin: "14px auto 0", maxWidth: "520px", fontFamily: "Georgia,serif", lineHeight: "1.6" }}>
+            {L.killerWhy(liveEpisodes || STATS.episodes)}
+          </p>
           <div style={{ height: "1px", background: `linear-gradient(90deg,transparent,${t.accent}33,transparent)`, marginTop: "32px" }} />
         </div>
 
@@ -894,6 +901,9 @@ export default function SponsorshipSection() {
                     <div style={{ fontSize: p.highlight ? "26px" : "20px", fontWeight: "900", color: p.highlight ? tier.accent : t.muted }}>{p.price}</div>
                   </div>
                 ))}
+                {tier.note && (
+                  <p style={{ fontSize: "13px", color: t.quoteText, margin: "14px 0 0", lineHeight: "1.6", fontFamily: "Georgia,serif" }}>{tier.note}</p>
+                )}
               </div>
             </div>
           ))}
