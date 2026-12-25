@@ -15,7 +15,7 @@ export const STATS = {
     youtube: 26800,
     spotify: 39327,
     x: 7857,
-    substack: 6725,
+    substack: 8231,
   },
 
   // Audio en todas las apps — exports de Spotify for Creators (Apps y GeoLocationAllPlatforms). En %.
