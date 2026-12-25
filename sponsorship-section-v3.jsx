@@ -2,6 +2,10 @@
 import { useState, useEffect } from "react";
 import { STATS, fmtFollowers, totalAudience, fmtUpdated } from "./stats";
 
+const _E = STATS.episodeStats;
+const _att = _E.attentionHours, _days = Math.round(_att / 24);
+const _y = Math.round(_E.last12m.attentionHours / 1000) * 1000, _yrs = Math.round(_E.last12m.attentionHours / 8760);
+
 const I18N = {
   es: {
     sponsorArea: "🔒 Área de Sponsors", sponsorAccess: "🔒 Acceso Sponsors", user: "Usuario", password: "Contraseña",
@@ -56,7 +60,7 @@ const I18N = {
     behaviorNotes: [
       "Recurrentes + casuales: 39.8% de la audiencia mensual",
       "8.2% con campana activada (2.1K) · típico YouTube 5–20%",
-      "Substack: 8,097 seguidores en 75 países",
+      `Substack: ${STATS.podcast.substack.toLocaleString("en-US")} seguidores en 75 países`,
     ],
     demoFoot: "Perfil: profesional LATAM de 25–54, decisor, con capital para invertir. No es tráfico — es una comunidad que paga por confianza.",
     // ── Entrega por episodio ──
@@ -82,7 +86,7 @@ const I18N = {
     epBreak: { youtube: "YouTube", x: "X (episodio completo)", audio: "Spotify + Apple", estimated: "estimado*",
       sub: { youtube: "views · mediana últimos 20 episodios", audio: (E) => `reproducciones · ${E.audioMonthly.toLocaleString("es-CO")}/mes ÷ episodios publicados`, x: (E) => `impresiones · mediana de ${E.xSample} posts de episodio` } },
     epEstNote: (E) => `Fuentes: YouTube Data API · Spotify for Creators (reproducciones + descargas, ${E.audioWindow}; ~${E.audioDailyListeners} oyentes diarios) · X Analytics (ago–nov 2026). Audio incluye escucha de catálogo del mes.`,
-    epFoot1: "No vendemos CPM.", epFoot2: " Un pre-roll dura 6 segundos. Aquí tu logo acompaña una conversación de una hora con una audiencia que se queda 23 minutos en promedio: cada episodio son ~1.800 horas de atención de decisores — el equivalente a 75 días continuos de un ejecutivo mirando tu marca. En 12 meses: 142.000 horas, 16 años de atención acumulada.",
+    epFoot1: "No vendemos CPM.", epFoot2: ` Un pre-roll dura 6 segundos. Aquí tu logo acompaña una conversación de una hora con una audiencia que se queda 23 minutos en promedio: cada episodio son ~${_att.toLocaleString("es-CO")} horas de atención de decisores — el equivalente a ${_days} días continuos de un ejecutivo mirando tu marca. En 12 meses: ${_y.toLocaleString("es-CO")} horas, ${_yrs} años de atención acumulada.`,
     // ── Top contenido ──
     topTag: "🏆 TECHO DE ALCANCE", topSub: "lo que pasa cuando un tema pega",
     topEpisodesTitle: "TOP EPISODIOS · HISTÓRICO", topEpisodesSrc: "views YouTube · episodio completo",
@@ -142,7 +146,7 @@ const I18N = {
     behaviorNotes: [
       "Regular + casual viewers: 39.8% of monthly audience",
       "8.2% with bell on (2.1K) · YouTube typical 5–20%",
-      "Substack: 8,097 followers across 75 countries",
+      `Substack: ${STATS.podcast.substack.toLocaleString("en-US")} followers across 75 countries`,
     ],
     demoFoot: "Profile: LATAM professionals aged 25–54, decision-makers with capital to invest. Not traffic — a community that pays for trust.",
     // ── Per-episode delivery ──
@@ -168,7 +172,7 @@ const I18N = {
     epBreak: { youtube: "YouTube", x: "X (full episode)", audio: "Spotify + Apple", estimated: "estimated*",
       sub: { youtube: "views · median of last 20 episodes", audio: (E) => `plays · ${E.audioMonthly.toLocaleString("en-US")}/month ÷ episodes published`, x: (E) => `impressions · median of ${E.xSample} episode posts` } },
     epEstNote: (E) => `Sources: YouTube Data API · Spotify for Creators (plays + downloads, ${E.audioWindow}; ~${E.audioDailyListeners} daily listeners) · X Analytics (Aug–Nov 2026). Audio includes catalogue listening within the month.`,
-    epFoot1: "We don't sell CPM.", epFoot2: " A pre-roll lasts 6 seconds. Here your logo sits inside an hour-long conversation with an audience that stays 23 minutes on average: each episode is ~1,800 hours of decision-makers' attention — the equivalent of one executive looking at your brand for 75 straight days. Over 12 months: 142,000 hours, 16 years of accumulated attention.",
+    epFoot1: "We don't sell CPM.", epFoot2: ` A pre-roll lasts 6 seconds. Here your logo sits inside an hour-long conversation with an audience that stays 23 minutes on average: each episode is ~${_att.toLocaleString("en-US")} hours of decision-makers' attention — the equivalent of one executive looking at your brand for ${_days} straight days. Over 12 months: ${_y.toLocaleString("en-US")} hours, ${_yrs} years of accumulated attention.`,
     // ── Top content ──
     topTag: "🏆 REACH CEILING", topSub: "what happens when a topic lands",
     topEpisodesTitle: "TOP EPISODES · ALL TIME", topEpisodesSrc: "YouTube views · full episode",
